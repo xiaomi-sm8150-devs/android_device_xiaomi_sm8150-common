@@ -18,9 +18,6 @@ allow devicesettings_app system_app_data_file:{ file lnk_file } create_file_perm
 # Allow binder communication with gpuservice
 binder_call(devicesettings_app, gpuservice)
 
-# Allow XiaomiParts to write to sysfs_thermal
-allow devicesettings_app sysfs_thermal:file w_file_perms;
-
 # Allow XiaomiParts to communicate with the Xiaomi motor HAL
 hal_client_domain(devicesettings_app, hal_motor)
 binder_call(devicesettings_app, hal_motor)
